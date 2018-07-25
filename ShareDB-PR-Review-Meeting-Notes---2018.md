@@ -1,3 +1,32 @@
+# 2018-07-25
+
+Attendees: Alec, Eric, Nate, Felipe (Alec's co-worker)
+
+PRs we discussed:
+
+- https://github.com/share/sharedb/pull/230 - Remove sharedb-mingo-memory circular dependency (Eric)
+  - sharedb had depended on sharedb-mingo-memory for 4 tests, mostly relating to query subscriptions. The PR adds a minimal fake of query filtering/sorting to the tests, which removes the need for the dev dependency on sharedb-mingo-memory.
+  - PR is merged, will get picked up in the next publish.
+- https://github.com/share/sharedb/pull/220 - Add methods to fetch snapshots and snapshots at time (Alec)
+  - Decided to name the method `fetchSnapshot` instead of `getSnapshot`, to indicate it's asynchronous.
+  - As there’s still some debate in the PR comments about how to implement the fetch-snapshot-at-time method performantly, Alec will take it out of the PR for now.
+  - Nate says fetch-snapshot-at-time might need some supporting functionality in sharedb-mongo, like optionally being able to add indexes for efficient timestamp querying of ops. We discussed it for a bit, will likely take more discussion later.
+- https://github.com/share/sharedb/pull/213 - Do not compose `create` with `op` (Greg)
+  - Nate realized that this is technically a breaking change that may affect some kinds of middleware.
+  - Nate will add an off-by-default flag for this do-not-compose behavior before merging the PR.
+  - In the upcoming 1.0.0 branch, Nate will make the flag on by default and document the breaking change.
+
+Some discussion unrelated to specific Share PRs:
+
+- Alec wants to add some things to json0, can anyone merge and publish it?
+  - Nate can merge, but he can’t publish.
+  - Nate will see if he can reach Joseph to get publishing permissions on json0.
+- Alec: Ideas on handling end-user-accessible metadata for rich text documents?
+  - We decided that creating a wrapper type would probably be the best way forward.
+- Nate: I'd like to get a sharedb@1.0.0 branch started. Things that'd be in that branch so far:
+  - Turning on by default the flag for not composing `create` with `op` above.
+  - Switching ShareDB’s error codes from error code numbers to error code strings, to match Node’s error format. Originally, it was numbers because Mongo and websockets use numbers, but strings are clearer.
+
 # 2018-07-18
 
 Attendees: Alec, Curran (second half), Eric, Greg, Nate
