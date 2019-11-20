@@ -15,6 +15,10 @@ These are the breaking changes from `sharedb@1.0.0-beta.*` to `sharedb@1.0.0`.
 
 Here's how to get code ready to upgrade from `sharedb@1.0.0-beta.*` to `sharedb@1.0.0`.
 
+## Beta client compatibility
+
+After deploying sharedb@1.0.0 on your server, you may still have beta clients running in users' browsers. Since the server does send error codes to the browser client, any code that depends on these error codes could break if old clients are allowed to connect to the new server version. sharedb@1.0.0 does not prevent beta clients from connecting. Internally, ShareDB clients handle the 'ERR_OP_SUBMIT_REJECTED' (which was previously 4002) in order to rollback gracefully. A beta client connecting to a 1.0.0 server could cause these errors to be thrown on the client. For a gradual rollout, it is recommended that you upgrade to sharedb@1.0.0-beta.31 first. This release is forward compatible with the new error code in sharedb@1.0.0.
+
 ## Update usages of removed middleware actions
 
 Once this is done on `1.0.0-beta.*`, there's no further changes needed after updating to `sharedb@1.0.0`.
