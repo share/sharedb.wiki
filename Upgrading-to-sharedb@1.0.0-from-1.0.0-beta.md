@@ -1,4 +1,4 @@
-_We're targeting late November 2019 to release `sharedb@1.0.0`. You can go ahead and prepare your code to upgrade!_
+[sharedb@1.0.0](https://github.com/share/sharedb/releases/tag/v1.0.0) was published to NPM on Wednesday, 2019-11-20 at 18:29 UTC.
 
 # Breaking changes from beta
 
@@ -13,11 +13,21 @@ These are the breaking changes from `sharedb@1.0.0-beta.*` to `sharedb@1.0.0`.
 
 # Preparing to upgrade
 
-Here's how to get code ready to upgrade from `sharedb@1.0.0-beta.*` to `sharedb@1.0.0`.
+Here's how to upgrade your code from `sharedb@1.0.0-beta.*` to `sharedb@1.0.0`.
+
+If you solely use ShareDB from server-side code, you can do the upgrade all in one go.
+
+If you have browser clients using ShareDB, see the "Beta client compatibility" section below.
 
 ## Beta client compatibility
 
-After deploying `sharedb@1.0.0` on your server, you may still have beta clients running in users' browsers. Since the server does send error codes to the browser client, any code that depends on these error codes could break if old clients are allowed to connect to the new server version. `sharedb@1.0.0` does not prevent beta clients from connecting. Internally, ShareDB clients handle the `'ERR_OP_SUBMIT_REJECTED'` (which was previously `4002`) in order to rollback gracefully. A beta client connecting to a 1.0.0 server could cause these errors to be thrown on the client. For a gradual rollout, it is recommended that you upgrade to `sharedb@1.0.0-beta.31` first. This release is forward compatible with the new error code in `sharedb@1.0.0`.
+After deploying `sharedb@1.0.0` on your server, you may still have beta clients running in users' browsers. Since the server does send error codes to the browser client, any code that depends on these error codes could break if old clients are allowed to connect to the new server version. `sharedb@1.0.0` does not prevent beta clients from connecting. Internally, ShareDB clients handle the `'ERR_OP_SUBMIT_REJECTED'` (which was previously `4002`) in order to rollback gracefully. A beta client connecting to a 1.0.0 server could cause these errors to be thrown on the client.
+
+For a smooth upgrade process for end users' browsers, we recommend this upgrade path:
+
+* Upgrade to [sharedb@1.0.0-beta.31](https://github.com/share/sharedb/releases/tag/v1.0.0-beta.31) and release to end users' browsers.
+* Wait a week or so for end users to naturally refresh their browsers, to pick up the new client code that's forwards-compatible with a sharedb@1.0.0 server.
+* After using sharedb@1.0.0-beta.31 for the week or so, upgrade to sharedb@1.0.0.
 
 ## Update usages of removed middleware actions
 
